@@ -2,9 +2,9 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>regen_power_monitor</name>
-  <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="s21c1097xt@chibatech.ac.jp">psbai</maintainer>
+  <version>0.0.1</version>
+  <description>ROS 2 node for calculating battery regenerative power from voltage and current topics.</description>
+  <maintainer email="s21c1097xt@chibatech.ac.jp">Kentaro Harata</maintainer>
   <license>MIT</license>
 
   <depend>rclpy</depend>

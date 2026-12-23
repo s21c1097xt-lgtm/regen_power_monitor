@@ -31,51 +31,63 @@ ROS 2のトピック通信を利用して、バッテリーの電圧と電流か
 
 ROS 2 Jazzyとcolconがインストールされている環境で、ワークスペースの `src` ディレクトリに配置してください。
 
-    cd ~/ros2_ws/src
-    git clone https://github.com/s21c1097xt-lgtm/regen_power_monitor.git
+```bash
+$ cd ~/ros2_ws/src
+$ git clone https://github.com/s21c1097xt-lgtm/regen_power_monitor.git
+```
 
 依存関係をインストールしてビルドします。
 
-    cd ~/ros2_ws
-    rosdep install --from-paths src --ignore-src -r -y
-    source /opt/ros/jazzy/setup.bash
-    colcon build --packages-select regen_power_monitor
-    source install/setup.bash
+```bash
+$ cd ~/ros2_ws
+$ source /opt/ros/jazzy/setup.bash
+$ rosdep install --from-paths src --ignore-src -r -y
+$ colcon build --packages-select regen_power_monitor
+$ source install/setup.bash
+```
 
 ## 使用方法
 
 ### 1. ノードを起動する
 
-    source /opt/ros/jazzy/setup.bash
-    source ~/ros2_ws/install/setup.bash
-    ros2 run regen_power_monitor regen_power_monitor
+```bash
+$ source /opt/ros/jazzy/setup.bash
+$ source ~/ros2_ws/install/setup.bash
+$ ros2 run regen_power_monitor regen_power_monitor
+```
 
 ### 2. 出力を確認する
 
 別のターミナルで実行します。
 
-    source /opt/ros/jazzy/setup.bash
-    source ~/ros2_ws/install/setup.bash
-    ros2 topic echo /regen_power
+```bash
+$ source /opt/ros/jazzy/setup.bash
+$ source ~/ros2_ws/install/setup.bash
+$ ros2 topic echo /regen_power
+```
 
 ### 3. 電圧と電流を送信する
 
 さらに別のターミナルで実行します。
 
-    source /opt/ros/jazzy/setup.bash
-    ros2 topic pub --once /battery_voltage std_msgs/msg/Float32 "{data: 12.0}"
-    ros2 topic pub --once /battery_current std_msgs/msg/Float32 "{data: 2.0}"
+```bash
+$ source /opt/ros/jazzy/setup.bash
+$ ros2 topic pub --once /battery_voltage std_msgs/msg/Float32 "{data: 12.0}"
+$ ros2 topic pub --once /battery_current std_msgs/msg/Float32 "{data: 2.0}"
+```
 
 この場合、回生電力として `24.0 W` が出力されます。
 電流を `-2.0` にすると、放電中と判定されて `0.0 W` が出力されます。
 
 ## テスト
 
-    cd ~/ros2_ws
-    source /opt/ros/jazzy/setup.bash
-    colcon build --packages-select regen_power_monitor
-    colcon test --packages-select regen_power_monitor --event-handlers console_direct+
-    colcon test-result --verbose
+```bash
+$ cd ~/ros2_ws
+$ source /opt/ros/jazzy/setup.bash
+$ colcon build --packages-select regen_power_monitor
+$ colcon test --packages-select regen_power_monitor --event-handlers console_direct+
+$ colcon test-result --verbose
+```
 
 ## ライセンス
 

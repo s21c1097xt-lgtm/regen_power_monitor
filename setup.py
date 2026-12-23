@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Kentaro Harata
+# SPDX-License-Identifier: MIT
+
 from setuptools import find_packages, setup
 
 package_name = 'regen_power_monitor'
@@ -13,7 +16,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='psbai',
+    maintainer='Kentaro Harata',
     maintainer_email='s21c1097xt@chibatech.ac.jp',
     description='A ROS 2 node for monitoring battery regenerative power.',
     license='MIT',
